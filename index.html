@@ -514,7 +514,7 @@ body {
 
 /* ROOM 3D SECTION */
 .demo-section.room3d {
-  padding-top: 0;
+  padding-top: 6px;
 }
 
 .video-card.wide .video-frame video {
@@ -715,13 +715,50 @@ body {
     </section>
   </main>
 
+  <section class="demo-section room3d" id="room3d">
+    <div class="demo-shell">
+      <div class="demo-inner">
+
+        <div class="demo-topbar">
+          <div class="demo-title">
+            <h2>From a few photos to a measured room</h2>
+            <p>
+              A camera takes a handful of photos while moving a few steps. Camera positions are
+              recovered from the images themselves, a surface network finds where surfaces meet,
+              and every face becomes a measured plane. The result is a metric 3D map of the room
+              that can be viewed from anywhere and measured at any point.
+            </p>
+          </div>
+
+          <div class="demo-badge">Motion + Surface</div>
+        </div>
+
+        <div class="step-strip">
+          <div><img src="assets/room3d_step1.jpg" alt="Edges found by a small camera motion" loading="lazy"><span>01</span><h4>Edges</h4><p>A small camera motion reveals where surfaces meet.</p></div>
+          <div><img src="assets/room3d_step2.jpg" alt="Each face fitted with a plane" loading="lazy"><span>02</span><h4>Surfaces</h4><p>Each face is fitted with a plane: tilt from its edges, distance from motion.</p></div>
+          <div><img src="assets/room3d_step3.jpg" alt="Measured 3D map of the room" loading="lazy"><span>03</span><h4>3D map</h4><p>Walls, floor, ceiling and objects in metric scale.</p></div>
+          <div><img src="assets/room3d_step4.jpg" alt="Live distance to a point" loading="lazy"><span>04</span><h4>Distance</h4><p>Live distance from the camera to any point in the room.</p></div>
+        </div>
+
+        <div class="demo-footer">
+          <p>
+            Shown on a simulated room. The 3D model is built only from 10 still photos; the moving
+            camera view is rendered separately and the model is projected onto it. The only measured
+            input is the camera height, used for scale. Tests on real photographs are in progress.
+          </p>
+          <div class="footer-tag">Simulation</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
   <section class="demo-section">
     <div class="demo-shell">
       <div class="demo-inner">
 
         <div class="demo-topbar">
           <div class="demo-title">
-            <div class="demo-kicker">First module</div>
             <h2>Segmentation</h2>
             <p>
               Ordered edge chains are decomposed into locally consistent geometric segments,
@@ -779,46 +816,7 @@ body {
           <p>
             Structural transitions are detected and refined along the chain, enabling a conversion from raw edge evidence to interpretable geometric parts.
           </p>
-          <div class="footer-tag">First visible module</div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="demo-section room3d" id="room3d">
-    <div class="demo-shell">
-      <div class="demo-inner">
-
-        <div class="demo-topbar">
-          <div class="demo-title">
-            <div class="demo-kicker">Second module</div>
-            <h2>From a few photos to a measured room</h2>
-            <p>
-              A camera takes a handful of photos while moving a few steps. Camera positions are
-              recovered from the images themselves, a surface network finds where surfaces meet,
-              and every face becomes a measured plane. The result is a metric 3D map of the room
-              that can be viewed from anywhere and measured at any point.
-            </p>
-          </div>
-
-          <div class="demo-badge">Motion + Surface</div>
-        </div>
-
-        <div class="step-strip">
-          <div><img src="assets/room3d_step1.jpg" alt="Edges found by a small camera motion" loading="lazy"><span>01</span><h4>Edges</h4><p>A small camera motion reveals where surfaces meet.</p></div>
-          <div><img src="assets/room3d_step2.jpg" alt="Each face fitted with a plane" loading="lazy"><span>02</span><h4>Surfaces</h4><p>Each face is fitted with a plane: tilt from its edges, distance from motion.</p></div>
-          <div><img src="assets/room3d_step3.jpg" alt="Measured 3D map of the room" loading="lazy"><span>03</span><h4>3D map</h4><p>Walls, floor, ceiling and objects in metric scale.</p></div>
-          <div><img src="assets/room3d_step4.jpg" alt="Live distance to a point" loading="lazy"><span>04</span><h4>Distance</h4><p>Live distance from the camera to any point in the room.</p></div>
-        </div>
-
-        <div class="demo-footer">
-          <p>
-            Shown on a simulated room. The 3D model is built only from 10 still photos; the moving
-            camera view is rendered separately and the model is projected onto it. The only measured
-            input is the camera height, used for scale. Tests on real photographs are in progress.
-          </p>
-          <div class="footer-tag">Simulation</div>
+          <div class="footer-tag">Edge</div>
         </div>
 
       </div>
