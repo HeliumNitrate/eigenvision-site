@@ -134,7 +134,7 @@ body {
 }
 
 .hero-inner {
-  width: min(900px, 100%);
+  width: min(1280px, 100%);
   border: 1px solid var(--line);
   border-radius: 26px;
   background: linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.015));
@@ -451,6 +451,67 @@ body {
   text-transform: uppercase;
 }
 
+/* HERO WITH VIDEO */
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+  grid-template-areas: "text media";
+  gap: 36px;
+  align-items: center;
+  text-align: left;
+}
+
+.hero-text { grid-area: text; }
+.hero-media { grid-area: media; }
+
+.hero-grid .pillars {
+  justify-content: flex-start;
+}
+
+.pillars span.on {
+  border-color: rgba(141,187,255,0.35);
+  color: #cfe2ff;
+  box-shadow: 0 0 18px rgba(80,150,255,0.12);
+}
+
+.hero-media .video-card {
+  height: auto;
+}
+
+.hero-media video {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--blue);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(141,187,255,0.35);
+  padding-bottom: 3px;
+}
+
+.hero-cta:hover {
+  border-color: var(--blue);
+}
+
+/* STEP THUMBS */
+.step-strip img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
 /* ROOM 3D SECTION */
 .demo-section.room3d {
   padding-top: 0;
@@ -520,6 +581,17 @@ body {
 
 /* RESPONSIVE */
 @media (max-width: 1040px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas: "text" "media";
+    gap: 26px;
+    text-align: center;
+  }
+
+  .hero-grid .pillars {
+    justify-content: center;
+  }
+
   .step-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -559,7 +631,11 @@ body {
   }
 
   .hero-inner {
-    padding: 34px 18px;
+    padding: 28px 16px;
+  }
+
+  .hero {
+    min-height: auto;
   }
 
   .demo-section {
@@ -597,27 +673,45 @@ body {
 
   <main class="hero">
     <section class="hero-inner">
+      <div class="hero-grid">
 
-      <div class="status">
-        <span class="dot"></span>
-        <span>System Initializing</span>
+        <div class="hero-text">
+          <div class="status">
+            <span class="dot"></span>
+            <span>Research preview</span>
+          </div>
+
+          <h1>A new way to understand structure in visual data.</h1>
+          <p class="subtitle">
+            Geometry over pixels. From a few ordinary photos: edges, surfaces and a measured
+            3D map of the room. No depth sensor.
+          </p>
+
+          <div class="pillars">
+            <span class="on">Edge</span>
+            <span class="on">Surface</span>
+            <span class="on">Motion</span>
+          </div>
+
+          <div class="terminal">
+            <span class="cursor">&gt;&gt; mapping room</span>
+          </div>
+
+          <a class="hero-cta" href="#room3d">How it works &darr;</a>
+        </div>
+
+        <div class="hero-media">
+          <div class="video-card">
+            <div class="video-frame">
+              <video autoplay muted loop playsinline preload="auto" poster="assets/room3d_poster.jpg">
+                <source src="assets/room3d_720p.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div class="card-label">3D room from 10 photos &middot; simulated scene</div>
+          </div>
+        </div>
+
       </div>
-
-      <h1>A new way to understand structure in visual data.</h1>
-      <p class="subtitle">Geometry over pixels. Extracting meaning from complexity.</p>
-
-      <div class="pillars">
-        <span>Edge</span>
-        <span>Surface</span>
-        <span>Motion</span>
-      </div>
-
-      <div class="terminal">
-        <span class="cursor">&gt;&gt; extracting structure</span>
-      </div>
-
-      <div class="note">first module: segmentation</div>
-
     </section>
   </main>
 
@@ -692,7 +786,7 @@ body {
     </div>
   </section>
 
-  <section class="demo-section room3d">
+  <section class="demo-section room3d" id="room3d">
     <div class="demo-shell">
       <div class="demo-inner">
 
@@ -711,20 +805,11 @@ body {
           <div class="demo-badge">Motion + Surface</div>
         </div>
 
-        <div class="video-card wide">
-          <div class="video-frame">
-            <video autoplay muted loop playsinline preload="metadata" poster="assets/room3d_poster.jpg">
-              <source src="assets/room3d_720p.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="card-label">Room reconstruction and live distance &middot; simulated scene</div>
-        </div>
-
         <div class="step-strip">
-          <div><span>01</span><h4>Edges</h4><p>A small camera motion reveals where surfaces meet.</p></div>
-          <div><span>02</span><h4>Surfaces</h4><p>Each face is fitted with a plane: tilt from its edges, distance from motion.</p></div>
-          <div><span>03</span><h4>3D map</h4><p>Walls, floor, ceiling and objects in metric scale.</p></div>
-          <div><span>04</span><h4>Distance</h4><p>Live distance from the camera to any point in the room.</p></div>
+          <div><img src="assets/room3d_step1.jpg" alt="Edges found by a small camera motion" loading="lazy"><span>01</span><h4>Edges</h4><p>A small camera motion reveals where surfaces meet.</p></div>
+          <div><img src="assets/room3d_step2.jpg" alt="Each face fitted with a plane" loading="lazy"><span>02</span><h4>Surfaces</h4><p>Each face is fitted with a plane: tilt from its edges, distance from motion.</p></div>
+          <div><img src="assets/room3d_step3.jpg" alt="Measured 3D map of the room" loading="lazy"><span>03</span><h4>3D map</h4><p>Walls, floor, ceiling and objects in metric scale.</p></div>
+          <div><img src="assets/room3d_step4.jpg" alt="Live distance to a point" loading="lazy"><span>04</span><h4>Distance</h4><p>Live distance from the camera to any point in the room.</p></div>
         </div>
 
         <div class="demo-footer">
